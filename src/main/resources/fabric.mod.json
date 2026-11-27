@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "spear_dash_mod",
+  "version": "${version}",
+  "name": "Spear Dash Mod",
+  "description": "Spear Dash Mod for Minecraft 26.2 on Java 25.",
+  "authors": [
+    "Ayman"
+  ],
+  "license": "MIT",
+  "entrypoints": {
+    "main": [
+      "com.ayman.speardash.SpearDashMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "java": ">=25"
+  }
+}
