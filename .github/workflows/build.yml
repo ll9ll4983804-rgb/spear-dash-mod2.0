@@ -21,6 +21,18 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
 
+      - name: Setup Gradle & Wrapper if missing
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Ensure gradlew exists
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.14.3 --distribution-type bin
+          fi
+          chmod +x gradlew
+
       - name: Build with Gradle
         run: ./gradlew clean build --no-daemon
 
@@ -29,4 +41,3 @@ jobs:
         with:
           name: spear-dash-mod-26-2-jar
           path: build/libs/*.jar
-          
